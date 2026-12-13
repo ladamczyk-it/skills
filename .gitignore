@@ -1,0 +1,7 @@
+**/node_modules
+**/coverage
+.env.local
+.npmrc
+*.log
+.claude/*
+!.claude/settings.json

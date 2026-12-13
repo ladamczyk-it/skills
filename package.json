@@ -1,0 +1,52 @@
+{
+  "name": "@ladamczyk/skills",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Łukasz Adamczyk's personal skills collection: a Claude Code plugin marketplace, synced to Antigravity (agy).",
+  "homepage": "https://github.com/ladamczyk-it/skills",
+  "bugs": {
+    "url": "https://github.com/ladamczyk-it/skills/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ladamczyk-it/skills.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Łukasz Adamczyk",
+    "url": "https://adamczyk.ovh/"
+  },
+  "type": "module",
+  "scripts": {
+    "check:frontmatter": "node ./scripts/check-frontmatter.mjs",
+    "husky:pre-push": "run-s check:frontmatter test qoq:check",
+    "prepare": "husky",
+    "publish:full": "run-s husky:pre-push publish:release",
+    "publish:release": "npx --package semantic-release --package @semantic-release/changelog --package @semantic-release/exec --package @semantic-release/git --package semantic-release-lerna -y semantic-release",
+    "publish:release:dry": "npm run publish:release -- --dry-run",
+    "qoq:check": "qoq --check",
+    "qoq:fix": "qoq --fix",
+    "sync:agy": "node ./scripts/sync-agy.mjs",
+    "sync:plugin-version": "node ./scripts/sync-plugin-version.mjs",
+    "test": "node --test 'scripts/*.node-test.mjs'"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@ladamczyk/qoq-cli": "latest",
+    "@ladamczyk/qoq-eslint-v9-js": "latest",
+    "@ladamczyk/qoq-jscpd": "latest",
+    "@ladamczyk/qoq-knip": "latest",
+    "@ladamczyk/qoq-prettier-with-json-sort": "latest",
+    "@ladamczyk/skillslint": "4.3.0",
+    "dotenv": "18.0.10",
+    "husky": "9.1.7",
+    "lerna": "10.1.3",
+    "npm-run-all2": "9.1.0",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": "^22.22.2",
+    "npm": ">= 10"
+  }
+}

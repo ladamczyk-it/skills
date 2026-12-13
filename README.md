@@ -1,0 +1,36 @@
+# @ladamczyk/skills
+
+Łukasz Adamczyk's personal skills collection, not tied to any project: a Claude Code plugin marketplace, synced to Antigravity (`agy`).
+
+## Install in Claude Code
+
+```text
+/plugin marketplace add AgriciDaniel/claude-seo
+/plugin marketplace add ladamczyk-it/skills
+/plugin install ladamczyk-seo@ladamczyk-skills
+```
+
+Each skill is its own plugin. Dependencies (here `claude-seo`) install with it, but their marketplace has to be added first.
+
+| Plugin          | What it does                                               | Depends on                           |
+| --------------- | ---------------------------------------------------------- | ------------------------------------ |
+| `ladamczyk-seo` | SEO front door: adds site context, delegates to claude-seo | `claude-seo@agricidaniel-claude-seo` |
+
+## Sync to agy
+
+After installing or updating the plugins in Claude Code:
+
+```sh
+npm run sync:agy
+```
+
+It symlinks every skill from `~/.claude/plugins/marketplaces/ladamczyk-skills`, plus every skill of its dependencies, into `~/.gemini/antigravity/skills/`. It removes only its own stale links and refuses to overwrite anything else.
+
+## Develop
+
+- `npm run check:frontmatter`: SKILL.md frontmatter parses strictly, `name` matches the folder, and skills and `marketplace.json` list each other.
+- `npm test`: `node:test` suites for the scripts.
+- `npm run qoq:check`: prettier, eslint, knip, jscpd and skillslint. All three run on pre-push.
+- `npm run publish:release`: semantic-release from conventional commits on `main`. The version goes to `lerna.json`, `package.json` and `marketplace.json`, and each plugin's description is copied from its SKILL.md. Needs `GITHUB_TOKEN` in `.env.local` (see `.env.local.dist`).
+
+To add a skill: create `skills/<name>/SKILL.md` and add a plugin entry with `"description": ""` to `.claude-plugin/marketplace.json`, then run `npm run sync:plugin-version`.
