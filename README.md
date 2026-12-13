@@ -8,13 +8,15 @@
 /plugin marketplace add AgriciDaniel/claude-seo
 /plugin marketplace add ladamczyk-it/skills
 /plugin install ladamczyk-seo@ladamczyk-skills
+/plugin install ladamczyk-linkedin@ladamczyk-skills
 ```
 
 Each skill is its own plugin. Dependencies (here `claude-seo`) install with it, but their marketplace has to be added first.
 
-| Plugin          | What it does                                               | Depends on                           |
-| --------------- | ---------------------------------------------------------- | ------------------------------------ |
-| `ladamczyk-seo` | SEO front door: adds site context, delegates to claude-seo | `claude-seo@agricidaniel-claude-seo` |
+| Plugin               | What it does                                                                                               | Depends on                           |
+| -------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `ladamczyk-seo`      | SEO front door: adds site context, delegates to claude-seo                                                 | `claude-seo@agricidaniel-claude-seo` |
+| `ladamczyk-linkedin` | Sourced LinkedIn posts: research agent, drafting in your voice, graphic agent, post via MCP, optional blog | none                                 |
 
 ## Sync to agy
 

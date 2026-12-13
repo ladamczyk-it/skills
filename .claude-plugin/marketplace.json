@@ -18,6 +18,17 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/ladamczyk-seo"]
+    },
+    {
+      "name": "ladamczyk-linkedin",
+      "description": "Sourced technical LinkedIn post from topic to publish, e.g. `ladamczyk-linkedin [--blog] [topic hint]`. A research agent proposes 3 topics from the author's RSS feeds, the web and their own releases; the chosen one is drafted in the author's voice from a configurable profile (mission, aims, style, experience), a graphic agent renders the image, and after an explicit go-ahead it is posted through whatever LinkedIn-capable MCP is connected, sources in the first comment. `--blog` also writes a linked blog post. Use whenever the user wants a LinkedIn post, a post idea, their twice-weekly post, content for their profile, or a blog post with a LinkedIn teaser, even if they never say \"linkedin\".",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/ladamczyk-linkedin"],
+      "agents": [
+        "./skills/ladamczyk-linkedin/agents/linkedin-research.md",
+        "./skills/ladamczyk-linkedin/agents/linkedin-graphic.md"
+      ]
     }
   ]
 }
