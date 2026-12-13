@@ -1,3 +1,10 @@
+## [1.0.2](https://github.com/ladamczyk-it/skills/compare/v1.0.1...v1.0.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ladamczyk-seo:** remember planned fixes and warn on frequent runs ([f19139b](https://github.com/ladamczyk-it/skills/commit/f19139b1d771f3800c540963978b1629ce871c5d))
+
 ## [1.0.1](https://github.com/ladamczyk-it/skills/compare/v1.0.0...v1.0.1) (2026-12-13)
 
 
