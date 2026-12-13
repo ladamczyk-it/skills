@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "ladamczyk-seo",
-      "description": "Łukasz's SEO front door — applies his sites' context and priorities, then delegates audits, schema, GEO and content checks to the claude-seo skills. Use whenever the user wants SEO work on one of his sites, even if they never say \"seo\".",
+      "description": "SEO health check for one domain, e.g. `ladamczyk-seo adamczyk.ovh [--audit]`. Pulls real data from whatever search-console, webmaster and server-log MCPs are connected, finds errors, quick wins and suggestions, and with `--audit` (or when no such MCP is connected) also runs the claude-seo audit and merges everything into one ranked fix plan. Use whenever the user names a domain and asks how it is doing in search, why it is not ranking or indexed, what to fix first, or for an SEO check or audit, even if they never say \"seo\".",
       "dependencies": [
         { "name": "claude-seo", "marketplace": "agricidaniel-claude-seo", "version": "^2.6.0" }
       ],
