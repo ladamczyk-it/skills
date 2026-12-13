@@ -6,7 +6,7 @@
   "allowCrossMarketplaceDependenciesOn": ["agricidaniel-claude-seo"],
   "metadata": {
     "description": "Łukasz Adamczyk's personal skills collection",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {

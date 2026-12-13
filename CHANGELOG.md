@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/ladamczyk-it/skills/compare/v1.0.0...v1.0.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **sync-agy:** link skills into ~/.gemini/config/skills ([646ac4b](https://github.com/ladamczyk-it/skills/commit/646ac4b83bd8b7b730f0404f679d4abf19c82cb2))
+
 # 1.0.0 (2026-12-13)
 
 
