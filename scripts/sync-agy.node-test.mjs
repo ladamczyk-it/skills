@@ -23,7 +23,7 @@ const setup = () => {
   const marketplaces = join(home, '.claude/plugins/marketplaces');
   const own = join(marketplaces, 'mine');
   const dep = join(marketplaces, 'theirs');
-  const agy = join(home, '.gemini/antigravity/skills');
+  const agy = join(home, '.gemini/config/skills');
 
   write(
     join(own, '.claude-plugin/marketplace.json'),

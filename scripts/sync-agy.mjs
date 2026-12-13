@@ -99,7 +99,7 @@ const linkTarget = (path) => {
 export const syncAgy = ({ home, name }) => {
   const marketplaces = join(home, '.claude/plugins/marketplaces');
   const ownDir = join(marketplaces, name);
-  const agyDir = join(home, '.gemini/antigravity/skills');
+  const agyDir = join(home, '.gemini/config/skills');
 
   if (!existsSync(ownDir)) {
     throw new Error(`${ownDir} not found: add the marketplace in Claude Code first`);

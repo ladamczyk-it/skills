@@ -24,7 +24,7 @@ After installing or updating the plugins in Claude Code:
 npm run sync:agy
 ```
 
-It symlinks every skill from `~/.claude/plugins/marketplaces/ladamczyk-skills`, plus every skill of its dependencies, into `~/.gemini/antigravity/skills/`. It removes only its own stale links and refuses to overwrite anything else.
+It symlinks every skill from `~/.claude/plugins/marketplaces/ladamczyk-skills`, plus every skill of its dependencies, into `~/.gemini/config/skills/`. It removes only its own stale links and refuses to overwrite anything else.
 
 ## Develop
 
