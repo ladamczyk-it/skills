@@ -12,7 +12,7 @@ export default {
       },
     ],
     '@semantic-release/release-notes-generator',
-    ['semantic-release-lerna', { latch: 'patch' }],
+    ['semantic-release-lerna', { latch: 'patch', npmPublish: false, npmVerifyAuth: false }],
     '@semantic-release/changelog',
     // The marketplace manifest carries the collection version; the script writes it.
     // Never edit .claude-plugin/marketplace.json's metadata.version by hand.
