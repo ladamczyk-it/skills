@@ -1,3 +1,19 @@
+# [2.0.0](https://github.com/ladamczyk-it/skills/compare/v1.1.0...v2.0.0) (2026-12-15)
+
+
+### Features
+
+* split blog writing into ladamczyk-blog with shared ladamczyk-writing ([ebc54d8](https://github.com/ladamczyk-it/skills/commit/ebc54d8b2ed917f0d1292f7d06516c24f2689468))
+
+
+### BREAKING CHANGES
+
+* `ladamczyk-linkedin --blog` is removed, use `ladamczyk-blog`.
+The profile moves from ~/.config/ladamczyk-linkedin/ to ~/.config/ladamczyk-writing/.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_011r98jP7xiDFHjz78wPJRwR
+
 # [1.1.0](https://github.com/ladamczyk-it/skills/compare/v1.0.2...v1.1.0) (2026-12-13)
 
 
