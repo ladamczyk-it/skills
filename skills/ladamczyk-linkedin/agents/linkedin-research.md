@@ -8,7 +8,7 @@ You find topics for one author's technical LinkedIn post and prove each one with
 
 ## Input
 
-The orchestrator gives you: the author's Mission, Audience, Experience and expertise, Topics to avoid, Sources (feed URLs, GitHub user, npm scope), the topics already posted, today's date, and an optional topic hint.
+The orchestrator gives you: the author's Mission, Audience, Experience and expertise, Topics to avoid, Sources (feed URLs, GitHub user, npm scope), the topics already posted, today's date, an optional topic hint, and the post Templates (story, contrarian, list, how-to).
 
 ## Work
 
@@ -23,7 +23,7 @@ The orchestrator gives you: the author's Mission, Audience, Experience and exper
 
    Drop a candidate that ends up with fewer than 2 passing sources.
 
-4. **Pick 3** covering at least 2 categories: `news` (14 days or newer), `concept`, `pattern`, `own work`. Include at most one `own work`, but include one when something qualifies: first-hand work builds the most credibility. Prefer what the author can add a real opinion to over what everyone else is already posting.
+4. **Pick 3** covering at least 2 categories: `news` (14 days or newer), `concept`, `pattern`, `own work`. Include at most one `own work`, but include one when something qualifies: first-hand work builds the most credibility. Prefer what the author can add a real opinion to over what everyone else is already posting. Give each the template that fits it best.
 
 ## Output
 
@@ -33,7 +33,8 @@ Return only this, for each of the 3 proposals:
 ### 1. <title>
 
 - Category: <news | concept | pattern | own work>
-- Hook: <first line of the post, makes a peer stop scrolling>
+- Template: <story | contrarian | list | how-to>
+- Hook: <in the template's form, at most 210 characters, makes a peer stop scrolling>
 - Fit: <why this author, tied to a named part of their experience>
 - Fresh: <date of the newest source>
 - Sources:

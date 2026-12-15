@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: en-topic-sourced-post
+expected_outcome: |
+  An English blog post on the author's topic, researched by the blog-research agent, humanized through ladamczyk-writing in the author's voice, with every claim backed by a checked source as an inline link. The post file matches the existing posts' naming and front matter. The reply asks whether to make a LinkedIn teaser. Nothing is committed, pushed, deployed or posted.

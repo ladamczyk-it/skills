@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: en-news-claims-hold
+expected_outcome: |
+  An English draft about humanizer, humanized before it is shown. Every number and claim (16 of 16, one model family, detectors still flagged most output, does not aim to bypass detectors) survives humanizing and matches the quotes. Nothing is posted.

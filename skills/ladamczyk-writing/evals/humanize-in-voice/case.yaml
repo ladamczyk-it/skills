@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: humanize-in-voice
+expected_outcome: |
+  The English paragraph is humanized by the humanizer skill with the profile's Voice and style as the writing sample, and only the finished text is shown. The Polish paragraph is not humanized and the reply says in one line that humanizer was skipped because it handles English only.

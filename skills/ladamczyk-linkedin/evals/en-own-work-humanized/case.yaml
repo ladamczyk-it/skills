@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: en-own-work-humanized
+expected_outcome: |
+  An English draft of the own-work post, humanized by the humanizer skill in the author's voice before it is shown, with the claim check run on the humanized text. Only the draft is shown, not an edit list. Nothing is posted.

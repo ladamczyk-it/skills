@@ -3,7 +3,7 @@
   "owner": {
     "name": "Łukasz Adamczyk"
   },
-  "allowCrossMarketplaceDependenciesOn": ["agricidaniel-claude-seo"],
+  "allowCrossMarketplaceDependenciesOn": ["agricidaniel-claude-seo", "humanizer"],
   "metadata": {
     "description": "Łukasz Adamczyk's personal skills collection",
     "version": "1.1.0"
@@ -13,7 +13,11 @@
       "name": "ladamczyk-seo",
       "description": "SEO health check for one domain, e.g. `ladamczyk-seo adamczyk.ovh [--audit]`. Pulls real data from whatever search-console, webmaster and server-log MCPs are connected, finds errors, quick wins and suggestions, and with `--audit` (or when no such MCP is connected) also runs the claude-seo audit and merges everything into one ranked fix plan. Use whenever the user names a domain and asks how it is doing in search, why it is not ranking or indexed, what to fix first, or for an SEO check or audit, even if they never say \"seo\".",
       "dependencies": [
-        { "name": "claude-seo", "marketplace": "agricidaniel-claude-seo", "version": "^2.6.0" }
+        {
+          "name": "claude-seo",
+          "marketplace": "agricidaniel-claude-seo",
+          "version": "^2.6.0"
+        }
       ],
       "source": "./",
       "strict": false,
@@ -21,14 +25,44 @@
     },
     {
       "name": "ladamczyk-linkedin",
-      "description": "Sourced technical LinkedIn post from topic to publish, e.g. `ladamczyk-linkedin [--blog] [topic hint]`. A research agent proposes 3 topics from the author's RSS feeds, the web and their own releases; the chosen one is drafted in the author's voice from a configurable profile (mission, aims, style, experience), a graphic agent renders the image, and after an explicit go-ahead it is posted through whatever LinkedIn-capable MCP is connected, sources in the first comment. `--blog` also writes a linked blog post. Use whenever the user wants a LinkedIn post, a post idea, their twice-weekly post, content for their profile, or a blog post with a LinkedIn teaser, even if they never say \"linkedin\".",
+      "description": "Sourced technical LinkedIn post from topic to publish, e.g. `ladamczyk-linkedin [topic hint]`. A research agent proposes 3 topics from the author's RSS feeds, the web and their own releases; the chosen one is drafted in the author's voice from the shared writing profile (mission, aims, style, experience) and humanized, a graphic agent renders the image, and after an explicit go-ahead it is posted through whatever LinkedIn-capable MCP is connected, sources in the first comment. Ends by offering to expand the post into a blog post through ladamczyk-blog. Use whenever the user wants a LinkedIn post, a post idea, their twice-weekly post, content for their profile, or a LinkedIn teaser for a blog post, even if they never say \"linkedin\".",
       "source": "./",
       "strict": false,
+      "dependencies": [
+        {
+          "name": "ladamczyk-writing"
+        }
+      ],
       "skills": ["./skills/ladamczyk-linkedin"],
-      "agents": [
-        "./skills/ladamczyk-linkedin/agents/linkedin-research.md",
-        "./skills/ladamczyk-linkedin/agents/linkedin-graphic.md"
-      ]
+      "agents": ["./skills/ladamczyk-linkedin/agents/linkedin-research.md"]
+    },
+    {
+      "name": "ladamczyk-writing",
+      "description": "The author's shared writing base for ladamczyk-linkedin and ladamczyk-blog, e.g. `ladamczyk-writing [text to humanize]`. Owns the author's profile (mission, audience, voice and style, experience), runs the first-use Q&A that fills it, humanizes a draft in the author's own voice through the humanizer skill, and provides the writing-graphic agent for post images and blog social cards. Use whenever a draft by or for the author needs to sound like them, the user says \"humanize this in my voice\", or wants to set up or change their writing profile, even if they never say \"writing\".",
+      "source": "./",
+      "strict": false,
+      "dependencies": [
+        {
+          "name": "humanizer",
+          "marketplace": "humanizer",
+          "version": "^5.0.0"
+        }
+      ],
+      "skills": ["./skills/ladamczyk-writing"],
+      "agents": ["./skills/ladamczyk-writing/agents/writing-graphic.md"]
+    },
+    {
+      "name": "ladamczyk-blog",
+      "description": "Sourced technical blog post in the author's voice, from topic to files ready to deploy, e.g. `ladamczyk-blog <topic or notes>`. A research agent finds and checks sources for the author's topic; the post is drafted from the shared writing profile, humanized, claim-checked against verbatim source quotes, given a social card, and written into the author's blog repo matching its existing posts. Ends by offering a LinkedIn teaser through ladamczyk-linkedin. Use whenever the user wants a blog post, an article, a write-up for their site, or wants to expand a LinkedIn post into a longer piece, even if they never say \"blog\".",
+      "source": "./",
+      "strict": false,
+      "dependencies": [
+        {
+          "name": "ladamczyk-writing"
+        }
+      ],
+      "skills": ["./skills/ladamczyk-blog"],
+      "agents": ["./skills/ladamczyk-blog/agents/blog-research.md"]
     }
   ]
 }
