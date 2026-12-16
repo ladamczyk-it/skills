@@ -6,11 +6,22 @@ The profile's Voice and style overrides anything below.
 
 ## Format
 
-- 1,200–1,500 characters. The hard limit is 3,000.
+- 1,200–1,500 characters of body text. The hashtags and the sources block come on top. The hard limit of 3,000 counts the whole post.
 - The hook ends within the first ~210 characters, because LinkedIn folds everything after that behind "…see more".
 - Break lines for readability, keeping paragraphs short.
-- No links in the body, because LinkedIn cuts the reach of posts with external links. Links go in the first comment.
-- At most 3 hashtags, all at the end. Hashtags count toward the character limit.
+- At most 3 hashtags, at the end of the body.
+- No links in the hook or the body text. Every link goes in the sources block below the hashtags:
+
+  ```
+  Full post: <blog url>
+  Sources:
+  1. <short title>: <url>
+  2. <short title>: <url>
+  ```
+
+  The `Full post:` line is only for a teaser. LinkedIn cuts some reach for posts with links. The author accepts that, because readers see sources at the bottom of a post but rarely open the comments to look for them.
+
+- Every post has an attached image. Without one, LinkedIn turns the first link into a link-preview card: a small, grey box under a wall of text that draws far less attention than a picture. Never use a tool's link-card or article option.
 
 ## LinkedIn tells
 

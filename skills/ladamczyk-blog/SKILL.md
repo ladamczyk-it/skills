@@ -49,7 +49,7 @@ The research step runs in this plugin's `blog-research` agent. Without plugin ag
 
    It returns 3 variants. The author picks one, optionally with changes, and the agent is called once more with the choice and the feedback. Reference the card from the post's front matter the way existing posts do. The image comes last so no one pays for a picture of a draft that is still changing.
 
-7. **Follow-up: LinkedIn.** Unless this run came from `ladamczyk-linkedin`, ask: "Make a LinkedIn teaser for this post?" On yes, invoke `ladamczyk-linkedin` with the blog file path, its public URL (from the Blog target's URL pattern), the final text and the sources with their quotes. LinkedIn then skips its own research and checks that the URL loads before posting.
+7. **Follow-up: LinkedIn.** Unless this run came from `ladamczyk-linkedin`, ask: "Make a LinkedIn teaser for this post?" On yes, invoke `ladamczyk-linkedin` with the blog file path, its public URL (from the Blog target's URL pattern), the final text, the sources with their quotes, and the social card's path and public URL. LinkedIn then skips its own research, attaches the card as the post image, and checks that the URL loads before posting.
 
 ## Input from LinkedIn
 
@@ -58,7 +58,7 @@ When `ladamczyk-linkedin` hands off a published post (its text, sources with quo
 - skip step 2: those sources are the research. Call `blog-research` only if the longer post makes claims they do not cover;
 - expand the post into the full version. Do not copy it: a blog post that repeats the LinkedIn text gives no reason to click;
 - run steps 3–6 as usual, and skip step 7;
-- **backlink**: once the files are written, tell the author to deploy, then fetch the blog URL. When it loads and the author says "post" in this run, add a comment on the LinkedIn post with the blog link through a connected LinkedIn-capable MCP tool (found by what it does, whatever the server is called). If no tool can, give the comment as ready-to-paste text. Then fill the post's Blog slug cell in `~/.local/state/ladamczyk-linkedin/posts.md`.
+- **backlink**: once the files are written, tell the author to deploy, then fetch the blog URL. When it loads and the author says "post" in this run, edit the LinkedIn post to add `Full post: <blog URL>` just above its `Sources:` block, through a connected LinkedIn-capable MCP tool that can edit posts (found by what it does, whatever the server is called). If no tool can, give the whole edited post as ready-to-paste text for the author to edit by hand. Do not add the link as a comment: the post keeps every link in one place at its bottom. Then fill the post's Blog slug cell in `~/.local/state/ladamczyk-linkedin/posts.md`.
 
 ## Report
 
@@ -68,7 +68,7 @@ End with:
 Blog: <file path>, <public URL>
 Card: <path>
 Sources: <n> checked, <n> claims dropped
-LinkedIn: <teaser started | declined | backlink posted | backlink paste-ready below | n/a>
+LinkedIn: <teaser started | declined | post edited | edit paste-ready below | n/a>
 Next: commit and deploy the blog repo.
 ```
 
