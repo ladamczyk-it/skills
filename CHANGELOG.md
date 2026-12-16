@@ -1,3 +1,10 @@
+## [2.0.1](https://github.com/ladamczyk-it/skills/compare/v2.0.0...v2.0.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* no comment sources ([7bce674](https://github.com/ladamczyk-it/skills/commit/7bce674f5456ec6c0aa37ecec3b595302b8d2a22))
+
 # [2.0.0](https://github.com/ladamczyk-it/skills/compare/v1.1.0...v2.0.0) (2026-12-15)
 
 
