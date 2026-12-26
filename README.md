@@ -11,16 +11,18 @@
 /plugin install ladamczyk-seo@ladamczyk-skills
 /plugin install ladamczyk-linkedin@ladamczyk-skills
 /plugin install ladamczyk-blog@ladamczyk-skills
+/plugin install ladamczyk-skill-creator@ladamczyk-skills
 ```
 
 Each skill is its own plugin. Dependencies (here `claude-seo` and `humanizer`) install with it, but their marketplace has to be added first.
 
-| Plugin               | What it does                                                                                               | Depends on                           |
-| -------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| `ladamczyk-seo`      | SEO front door: adds site context, delegates to claude-seo                                                 | `claude-seo@agricidaniel-claude-seo` |
-| `ladamczyk-linkedin` | Sourced LinkedIn posts: research agent, drafting in your voice, graphic agent, post via MCP, optional blog | `ladamczyk-writing`                  |
-| `ladamczyk-blog`     | Sourced blog posts in your voice, claim-checked, written into your blog repo                               | `ladamczyk-writing`                  |
-| `ladamczyk-writing`  | Shared writing profile, humanizing in your voice, graphic agent                                            | `humanizer@humanizer`                |
+| Plugin                    | What it does                                                                                               | Depends on                              |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `ladamczyk-seo`           | SEO front door: adds site context, delegates to claude-seo                                                 | `claude-seo@agricidaniel-claude-seo`    |
+| `ladamczyk-linkedin`      | Sourced LinkedIn posts: research agent, drafting in your voice, graphic agent, post via MCP, optional blog | `ladamczyk-writing`                     |
+| `ladamczyk-blog`          | Sourced blog posts in your voice, claim-checked, written into your blog repo                               | `ladamczyk-writing`                     |
+| `ladamczyk-writing`       | Shared writing profile, humanizing in your voice, graphic agent                                            | `humanizer@humanizer`                   |
+| `ladamczyk-skill-creator` | Runs the native skill-creator, adds how evals are maintained: reuse, reruns, accepted runs                 | `skill-creator@claude-plugins-official` |
 
 ## Sync to agy
 

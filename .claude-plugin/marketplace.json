@@ -3,7 +3,11 @@
   "owner": {
     "name": "Łukasz Adamczyk"
   },
-  "allowCrossMarketplaceDependenciesOn": ["agricidaniel-claude-seo", "humanizer"],
+  "allowCrossMarketplaceDependenciesOn": [
+    "agricidaniel-claude-seo",
+    "humanizer",
+    "claude-plugins-official"
+  ],
   "metadata": {
     "description": "Łukasz Adamczyk's personal skills collection",
     "version": "2.0.1"
@@ -63,6 +67,19 @@
       ],
       "skills": ["./skills/ladamczyk-blog"],
       "agents": ["./skills/ladamczyk-blog/agents/blog-research.md"]
+    },
+    {
+      "name": "ladamczyk-skill-creator",
+      "description": "The author's front door to Anthropic's skill-creator, e.g. `ladamczyk-skill-creator [what to create, change or evaluate]`. Runs the native skill-creator unchanged and adds how the author maintains evals - edit a similar eval instead of adding one, rerun only what a change affects, and keep the accepted run of every eval in a committed `runs.json`. Use instead of skill-creator whenever the user wants to create or improve a skill, add, edit, merge or run evals, asks which evals are stale or need a rerun, or wants an eval result accepted, even if they never say \"eval\".",
+      "source": "./",
+      "strict": false,
+      "dependencies": [
+        {
+          "name": "skill-creator",
+          "marketplace": "claude-plugins-official"
+        }
+      ],
+      "skills": ["./skills/ladamczyk-skill-creator"]
     }
   ]
 }

@@ -1,7 +1,7 @@
 export default {
   stats: true,
   srcPath: './scripts',
-  prettier: {
+  format: {
     sources: ['.'],
   },
   jscpd: {
@@ -17,12 +17,15 @@ export default {
       'lerna',
     ],
   },
-  eslint: [
-    {
-      template: 'qoq-eslint-v9-js',
-      files: ['scripts/**/*.mjs', '*.config.js'],
-    },
-  ],
+  lint: {
+    engine: 'oxlint',
+    configs: [
+      {
+        template: 'qoq-oxlint-js',
+        files: ['scripts/**/*.mjs', '*.config.js'],
+      },
+    ],
+  },
   skillslint: {
     path: './skills',
   },
