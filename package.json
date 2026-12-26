@@ -1,6 +1,6 @@
 {
   "name": "@ladamczyk/skills",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "private": true,
   "description": "Łukasz Adamczyk's personal skills collection: a Claude Code plugin marketplace, synced to Antigravity (agy).",
   "homepage": "https://github.com/ladamczyk-it/skills",

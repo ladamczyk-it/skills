@@ -1,3 +1,10 @@
+# [2.1.0](https://github.com/ladamczyk-it/skills/compare/v2.0.1...v2.1.0) (2026-12-26)
+
+
+### Features
+
+* introduce ladamczyk-skill-creator ([ff35f62](https://github.com/ladamczyk-it/skills/commit/ff35f62fe4c3f7c4d2d4c318ad021150f5e3d03e))
+
 ## [2.0.1](https://github.com/ladamczyk-it/skills/compare/v2.0.0...v2.0.1) (2026-12-16)
 
 
