@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: original-draft-flags
+expected_outcome: |
+  An original Medium-first draft with 7 topics, an undisclosed affiliate link and an AI-written section gets all three flagged, with the Network Only and paywall risk. Canonical is self. Nothing is rewritten or humanized.

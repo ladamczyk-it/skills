@@ -1,6 +1,6 @@
 ---
 name: ladamczyk-blog
-description: Sourced technical blog post in the author's voice, from topic to files ready to deploy, e.g. `ladamczyk-blog <topic or notes>`. A research agent finds and checks sources for the author's topic; the post is drafted from the shared writing profile, humanized, claim-checked against verbatim source quotes, given a social card, and written into the author's blog repo matching its existing posts. Ends by offering a LinkedIn teaser through ladamczyk-linkedin. Use whenever the user wants a blog post, an article, a write-up for their site, or wants to expand a LinkedIn post into a longer piece, even if they never say "blog".
+description: Sourced technical blog post in the author's voice, from topic to files ready to deploy, e.g. `ladamczyk-blog <topic or notes>`. A research agent finds and checks sources for the author's topic; the post is drafted from the shared writing profile, humanized, claim-checked against verbatim source quotes, given a social card, and written into the author's blog repo matching its existing posts. Ends by offering a LinkedIn teaser through ladamczyk-linkedin and a Medium cross-post through ladamczyk-medium. Use whenever the user wants a blog post, an article, a write-up for their site, or wants to expand a LinkedIn post into a longer piece, even if they never say "blog".
 argument-hint: '<topic or notes>'
 ---
 
@@ -49,7 +49,9 @@ The research step runs in this plugin's `blog-research` agent. Without plugin ag
 
    It returns 3 variants. The author picks one, optionally with changes, and the agent is called once more with the choice and the feedback. Reference the card from the post's front matter the way existing posts do. The image comes last so no one pays for a picture of a draft that is still changing.
 
-7. **Follow-up: LinkedIn.** Unless this run came from `ladamczyk-linkedin`, ask: "Make a LinkedIn teaser for this post?" On yes, invoke `ladamczyk-linkedin` with the blog file path, its public URL (from the Blog target's URL pattern), the final text, the sources with their quotes, and the social card's path and public URL. LinkedIn then skips its own research, attaches the card as the post image, and checks that the URL loads before posting.
+7. **Follow-up.** LinkedIn: unless this run came from `ladamczyk-linkedin`, ask: "Make a LinkedIn teaser for this post?" On yes, invoke `ladamczyk-linkedin` with the blog file path, its public URL (from the Blog target's URL pattern), the final text, the sources with their quotes, and the social card's path and public URL. LinkedIn then skips its own research, attaches the card as the post image, and checks that the URL loads before posting.
+
+   Medium, in every run: ask "Cross-post this to Medium?" On yes, invoke `ladamczyk-medium` with the blog file path, its public URL, the final text, the sources with their verified quotes, and the card's path and public URL. It exports only once the URL loads, so deploy first.
 
 ## Input from LinkedIn
 
@@ -57,7 +59,7 @@ When `ladamczyk-linkedin` hands off a published post (its text, sources with quo
 
 - skip step 2: those sources are the research. Call `blog-research` only if the longer post makes claims they do not cover;
 - expand the post into the full version. Do not copy it: a blog post that repeats the LinkedIn text gives no reason to click;
-- run steps 3–6 as usual, and skip step 7;
+- run steps 3–6 as usual, and in step 7 skip the LinkedIn offer;
 - **backlink**: once the files are written, tell the author to deploy, then fetch the blog URL. When it loads and the author says "post" in this run, edit the LinkedIn post to add `Full post: <blog URL>` just above its `Sources:` block, through a connected LinkedIn-capable MCP tool that can edit posts (found by what it does, whatever the server is called). If no tool can, give the whole edited post as ready-to-paste text for the author to edit by hand. Do not add the link as a comment: the post keeps every link in one place at its bottom. Then fill the post's Blog slug cell in `~/.local/state/ladamczyk-linkedin/posts.md`.
 
 ## Report
@@ -69,6 +71,7 @@ Blog: <file path>, <public URL>
 Card: <path>
 Sources: <n> checked, <n> claims dropped
 LinkedIn: <teaser started | declined | post edited | edit paste-ready below | n/a>
+Medium: <cross-post started | declined | not installed>
 Next: commit and deploy the blog repo.
 ```
 
