@@ -33,15 +33,15 @@ The research step runs in this plugin's `blog-research` agent. Without plugin ag
 3. **Match the blog.** Read two or three existing posts in the Blog target's posts folder. Take their file naming, front matter, heading style, length and how they cite links. The new post must look as if it had always been there.
 
 4. **Draft in the main thread**, in the profile's voice:
-   - one clear point, shown through the author's own experience;
+   - one clear point, shown through the author's own experience. When a sentence needs an opinion, anecdote or number about the author that neither they nor the profile gave, write `[MY TAKE: <what is missing>]` instead of inventing it; the author fills it or the sentence goes. This covers views and habits too: an "I think", "I'd check" or "I read the diff" they never said is invented, and flagging it under the draft does not make it theirs.
    - sources as inline links where the claim is made;
-   - no claim the source quotes do not support.
+   - no claim about the world the source quotes do not support.
 
-   Humanize the draft through `ladamczyk-writing` before the author sees it. Then check the humanized text against the source quotes: humanizing rewords sentences, so a claim can drift. Drop or reword any claim the quotes do not support, and say which. Iterate with the author until they say it is final. The author's own edits are already human: humanize again only when they ask.
+   Humanize the draft through `ladamczyk-writing`, keeping any `[MY TAKE]` slot, before the author sees it. Then check the humanized text against the source quotes: humanizing rewords sentences, so a claim can drift. Source quotes back claims about the world; claims about the author come from the author or the profile, so keep those without a source. Text in quotation marks attributed to a source must match it word for word: restore it, or drop the quote marks. Drop or reword any claim about the world the quotes do not support, and say which. Iterate with the author until they say it is final. The author's own edits are already human: humanize again only when they ask.
 
 5. **Write the post file** into the posts folder, named and fronted like the existing posts.
 
-6. **Social card** with the `writing-graphic` agent. Give it:
+6. **Social card** with the `writing-graphic` agent, once no `[MY TAKE]` slot is left: an open slot also blocks the teaser. Give it:
    - the final post text and its sources;
    - size `1200x630`;
    - the style source: the Blog target repo's design doc if there is one (e.g. `DESIGN.md`), otherwise nothing;
@@ -76,5 +76,5 @@ Next: commit and deploy the blog repo.
 
 - Do NOT commit, push or deploy blog files.
 - Do NOT publish or comment anything without the "post" go-ahead in this run.
-- Do NOT state a claim no source supports.
+- Do NOT state a claim about the world that no source supports, or one about the author that they did not give.
 - Do NOT write the author's profile data into this skill's folder.
