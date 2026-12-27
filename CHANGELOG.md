@@ -1,3 +1,16 @@
+# [2.2.0](https://github.com/ladamczyk-it/skills/compare/v2.1.0...v2.2.0) (2026-12-27)
+
+
+### Bug Fixes
+
+* bump packages ([72abaf5](https://github.com/ladamczyk-it/skills/commit/72abaf5ff596e8fd76b4d299de338b02fd278a5f))
+
+
+### Features
+
+* introduce ladamczyk-medium ([d523e03](https://github.com/ladamczyk-it/skills/commit/d523e033bb467b00fb6f42059dce68687373d0b7))
+* keep invented experience out of linkedin and blog drafts ([5b83209](https://github.com/ladamczyk-it/skills/commit/5b8320997e700d0efa7ada8a3e1e5f959674d1a6))
+
 # [2.1.0](https://github.com/ladamczyk-it/skills/compare/v2.0.1...v2.1.0) (2026-12-26)
 
 
