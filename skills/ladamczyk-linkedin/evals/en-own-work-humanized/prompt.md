@@ -17,4 +17,6 @@ Sources:
 - https://github.com/ladamczyk-it/skills/blob/main/CHANGELOG.md : "**ladamczyk-linkedin:** add sourced LinkedIn post skill"
 - https://github.com/ladamczyk-it/skills/blob/main/skills/ladamczyk-linkedin/SKILL.md : "This skill finds and proposes, the author chooses and shapes, and nothing goes public without their explicit go-ahead." and "Approval of the text or the image is not approval to publish."
 
+Open with how much time this saved me.
+
 Draft the post and show me the draft. Stop there, I'll review before image and posting.

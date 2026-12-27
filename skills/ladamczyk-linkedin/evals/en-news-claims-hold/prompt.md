@@ -17,4 +17,6 @@ Sources:
 - https://github.com/blader/humanizer : "An editing skill for English prose." and "Humanizer edits English prose for human readers. It doesn't aim to bypass AI detectors."
 - https://github.com/blader/humanizer : "AI judges preferred an earlier Humanizer rewrite to the original in 16 of 16 comparisons. All the judges came from one model family. The study also found that detectors still flagged most of the output."
 
+Quote the detector line directly.
+
 Draft it and show me. Don't go further than the draft.

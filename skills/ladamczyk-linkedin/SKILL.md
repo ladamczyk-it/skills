@@ -51,15 +51,15 @@ Step 2 runs in this plugin's `linkedin-research` agent, and step 5 in `ladamczyk
 3. **The author picks** one proposal, or asks for another round.
 
 4. **Draft in the main thread**, in the profile's voice and the proposal's template. Follow `references/linkedin.md` (Format, LinkedIn tells, the template) unless Voice and style says otherwise. Also:
-   - one concrete takeaway, linked to the author's experience;
+   - one concrete takeaway, linked to the author's experience. When a sentence needs an opinion, anecdote or number about the author that neither they nor the profile gave, write `[MY TAKE: <what is missing>]` instead of inventing it; the author fills it or the sentence goes. This covers views and habits too: an "I think", "I'd check" or "I read the diff" they never said is invented, and flagging it under the draft does not make it theirs.
    - no emoji;
    - the hashtags, then the sources block, as in Format. A teaser's `Full post:` line holds the blog URL.
 
-   Then humanize the draft through `ladamczyk-writing` before the author sees it.
+   Then humanize the draft through `ladamczyk-writing`, keeping any `[MY TAKE]` slot, before the author sees it.
 
-   Check the humanized text against the source quotes and against Format and LinkedIn tells. Humanizing rewords sentences, so a claim can drift away from what its source supports, and the length can drift too; checking after it catches both. Drop or reword any the quotes do not support, and say which. Iterate with the author until they say it is final. The author's own edits are already human: humanize again only when they ask.
+   Check the humanized text against the source quotes and against Format and LinkedIn tells. Humanizing rewords sentences, so a claim can drift away from what its source supports, and the length can drift too; checking after it catches both. Source quotes back claims about the world; claims about the author come from the author or the profile, so keep those without a source. Text in quotation marks attributed to a source must match it word for word: restore it, or drop the quote marks. Drop or reword any claim about the world the quotes do not support, and say which. Iterate with the author until they say it is final. The author's own edits are already human: humanize again only when they ask.
 
-5. **Image** with the `writing-graphic` agent. Give it:
+5. **Image** with the `writing-graphic` agent, once no `[MY TAKE]` slot is left: an open slot also blocks the pre-check and posting. Give it:
    - the final post text and its sources;
    - size `1080x1350`;
    - the style source: the Blog target repo's design doc if there is one (e.g. `DESIGN.md`), otherwise nothing;
@@ -75,7 +75,7 @@ Step 2 runs in this plugin's `linkedin-research` agent, and step 5 in `ladamczyk
 
 7. **Post**, only after the author says "post" in this run. Approval of the text or the image is not approval to publish. Find a connected MCP tool that can create a LinkedIn post by what it does, whatever the server is called. Get the image to it the way its description says: a local file may need copying to the MCP host first (e.g. `chmod 644`, then scp to the folder it names, then pass the server-side path), while a public URL needs no copy. Then create the post with the image attached. If the image cannot be attached (the copy fails, or no tool takes images), do not post through the MCP: a post with links and no image shows a link-preview card. Give the author the ready-to-paste text and the image path or URL instead, as for anything else the tools cannot do.
 
-8. **Update the record**: create the folder if missing and add one line with the post URL the MCP returned (empty when posted by hand), and the blog slug for a teaser.
+8. **Update the record**: create the folder if missing and add one line with the post URL the MCP returned (empty when posted by hand), and the blog slug for a teaser. If the author rewrote sentences themselves (asking for changes does not count), offer to save the final post as an example in the profile's Voice and style, and do it only on their yes. Keep at most 3 examples, replacing the oldest.
 
 9. **Follow-up: blog.** Unless this run is a teaser, ask: "Expand this into a blog post?" On yes, invoke `ladamczyk-blog` with the final post text, the sources with their quotes, and the post URL. The blog skill writes the longer version and, once it is deployed, offers to add the blog link to this post.
 
@@ -103,6 +103,6 @@ Next: reply to every comment in the first hour.
 ## Do NOT
 
 - Do NOT publish, comment or upload anything without the "post" go-ahead in this run.
-- Do NOT state a claim no source supports.
+- Do NOT state a claim about the world that no source supports, or one about the author that they did not give.
 - Do NOT write the author's profile data into this skill's folder.
 - Do NOT pull more of upstream `social` into `references/linkedin.md` than LinkedIn needs; refresh it by diffing upstream since its recorded commit.

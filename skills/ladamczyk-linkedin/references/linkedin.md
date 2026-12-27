@@ -45,7 +45,7 @@ Each proposal uses one of these.
 - **list**: "[N] things I learned about [topic] after [credibility]" → numbered points with one line each → wrap-up.
   Hooks: "[Number] [things] that [outcome]:" · "I was wrong about [belief]."
 - **how-to**: "How to [outcome] in [timeframe]" → steps, each with a why → expected result.
-  Hooks: "How to [outcome] (without [pain]):" · "Stop [mistake]. Do this instead:" · "The simplest way to [outcome]:"
+  Hooks: "How to [outcome] (without [pain]):" · "The simplest way to [outcome]:"
 
 ## Timing
 
