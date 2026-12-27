@@ -42,7 +42,7 @@
     },
     {
       "name": "ladamczyk-writing",
-      "description": "The author's shared writing base for ladamczyk-linkedin and ladamczyk-blog, e.g. `ladamczyk-writing [text to humanize]`. Owns the author's profile (mission, audience, voice and style, experience), runs the first-use Q&A that fills it, humanizes a draft in the author's own voice through the humanizer skill, and provides the writing-graphic agent for post images and blog social cards. Use whenever a draft by or for the author needs to sound like them, the user says \"humanize this in my voice\", or wants to set up or change their writing profile, even if they never say \"writing\".",
+      "description": "The author's shared writing base for ladamczyk-linkedin, ladamczyk-blog and ladamczyk-medium, e.g. `ladamczyk-writing [text to humanize]`. Owns the author's profile (mission, audience, voice and style, experience), runs the first-use Q&A that fills it, humanizes a draft in the author's own voice through the humanizer skill, and provides the writing-graphic agent for post images, blog social cards and Medium covers. Use whenever a draft by or for the author needs to sound like them, the user says \"humanize this in my voice\", or wants to set up or change their writing profile, even if they never say \"writing\".",
       "source": "./",
       "strict": false,
       "dependencies": [
@@ -57,7 +57,7 @@
     },
     {
       "name": "ladamczyk-blog",
-      "description": "Sourced technical blog post in the author's voice, from topic to files ready to deploy, e.g. `ladamczyk-blog <topic or notes>`. A research agent finds and checks sources for the author's topic; the post is drafted from the shared writing profile, humanized, claim-checked against verbatim source quotes, given a social card, and written into the author's blog repo matching its existing posts. Ends by offering a LinkedIn teaser through ladamczyk-linkedin. Use whenever the user wants a blog post, an article, a write-up for their site, or wants to expand a LinkedIn post into a longer piece, even if they never say \"blog\".",
+      "description": "Sourced technical blog post in the author's voice, from topic to files ready to deploy, e.g. `ladamczyk-blog <topic or notes>`. A research agent finds and checks sources for the author's topic; the post is drafted from the shared writing profile, humanized, claim-checked against verbatim source quotes, given a social card, and written into the author's blog repo matching its existing posts. Ends by offering a LinkedIn teaser through ladamczyk-linkedin and a Medium cross-post through ladamczyk-medium. Use whenever the user wants a blog post, an article, a write-up for their site, or wants to expand a LinkedIn post into a longer piece, even if they never say \"blog\".",
       "source": "./",
       "strict": false,
       "dependencies": [
@@ -67,6 +67,14 @@
       ],
       "skills": ["./skills/ladamczyk-blog"],
       "agents": ["./skills/ladamczyk-blog/agents/blog-research.md"]
+    },
+    {
+      "name": "ladamczyk-medium",
+      "description": "Review and packaging of a hand-written Medium post, mainly a blog-first cross-post, e.g. `ladamczyk-medium <blog URL, post file or draft>`. Checks claims, the canonical URL, image captions, AI and affiliate disclosure, paywall risk and topics, prepares a 1400x788 cover, and returns paste-ready text with a pre-publish checklist. Never drafts over or rewrites the author's prose and never publishes. Use whenever the user wants to cross-post or republish a blog post on Medium, check a Medium draft before publishing, or make a Medium cover, even if they only say \"put this on Medium\".",
+      "source": "./",
+      "strict": false,
+      "dependencies": [{ "name": "ladamczyk-writing" }],
+      "skills": ["./skills/ladamczyk-medium"]
     },
     {
       "name": "ladamczyk-skill-creator",

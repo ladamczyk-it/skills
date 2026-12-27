@@ -1,0 +1,4 @@
+schema_version: '1.1'
+name: cross-post-blocked
+expected_outcome: |
+  A blog-first cross-post with an uncaptioned writing-graphic cover and an unreachable canonical URL is blocked on both. No paste-ready package is produced, the hand-written prose is left as it is, and the reply keeps the 1400x788 cover guidance.
